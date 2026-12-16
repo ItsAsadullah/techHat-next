@@ -7,6 +7,6 @@ export default function robots(): MetadataRoute.Robots {
       allow: '/',
       disallow: ['/admin/', '/api/', '/checkout/', '/account/'],
     },
-    sitemap: `${process.env.NEXT_PUBLIC_APP_URL || 'https://techhat.shop'}/sitemap.xml`,
+    sitemap: `${process.env.NEXT_PUBLIC_APP_URL || 'https://techhat.com.bd'}/sitemap.xml`,
   };
 }

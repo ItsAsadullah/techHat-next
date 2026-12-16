@@ -5,9 +5,6 @@ import { useBranding } from '@/lib/context/branding-context';
 import { useStore } from '@/lib/context/store-context';
 import {
   Facebook,
-  Twitter,
-  Instagram,
-  Youtube,
   Mail,
   Phone,
   MapPin,
@@ -59,11 +56,10 @@ const footerLinks = {
   },
 };
 
+// Only the confirmed Facebook page is linked; placeholder Twitter/Instagram/
+// YouTube accounts were removed until real TechHat accounts exist.
 const socialLinks = [
-  { Icon: Facebook, href: 'https://facebook.com/techhat', label: 'Facebook', color: 'hover:text-blue-500' },
-  { Icon: Twitter, href: 'https://twitter.com/techhat', label: 'Twitter', color: 'hover:text-sky-500' },
-  { Icon: Instagram, href: 'https://instagram.com/techhat', label: 'Instagram', color: 'hover:text-pink-500' },
-  { Icon: Youtube, href: 'https://youtube.com/techhat', label: 'YouTube', color: 'hover:text-red-500' },
+  { Icon: Facebook, href: 'https://www.facebook.com/TechHatShop', label: 'Facebook', color: 'hover:text-blue-500' },
 ];
 
 const paymentMethods = ['Visa', 'Mastercard', 'bKash', 'Nagad', 'Rocket', 'COD'];

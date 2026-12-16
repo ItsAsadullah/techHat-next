@@ -30,7 +30,7 @@ import {
 // ─── ISR: Revalidate every 60 seconds ──────────────────────
 export const revalidate = 60;
 
-const SITE_URL = process.env.NEXT_PUBLIC_APP_URL || 'https://techhat.shop';
+const SITE_URL = process.env.NEXT_PUBLIC_APP_URL || 'https://techhat.com.bd';
 
 // ─── SEO Metadata ──────────────────────────────────────────
 export const metadata: Metadata = {
@@ -83,13 +83,13 @@ function WebsiteSchema() {
     '@context': 'https://schema.org',
     '@type': 'WebSite',
     name: 'TechHat',
-    url: 'https://techhat.com',
+    url: 'https://techhat.com.bd',
     description: 'Premium electronics store in Bangladesh',
     potentialAction: {
       '@type': 'SearchAction',
       target: {
         '@type': 'EntryPoint',
-        urlTemplate: 'https://techhat.com/products?search={search_term_string}',
+        urlTemplate: 'https://techhat.com.bd/products?q={search_term_string}',
       },
       'query-input': 'required name=search_term_string',
     },

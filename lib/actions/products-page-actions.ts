@@ -102,6 +102,7 @@ function buildOrderBy(sort: SortOption): Prisma.ProductOrderByWithRelationInput[
 
 export interface AllProductsFilters {
   q?: string;
+  maxPrice?: number; // effective price (offerPrice ?? price) ceiling, e.g. Deals Under ৳5,000
   sort?: SortOption;
   category?: string; // category slug
   brand?: string;   // brand slug
@@ -133,6 +134,20 @@ export async function getAllProductsPageData(
     where.OR = [
       ...buildProductSearchOR(q),
       { shortDesc: { contains: q, mode: 'insensitive' } },
+    ];
+  }
+
+  if (filters.maxPrice && filters.maxPrice > 0) {
+    // Effective price is offerPrice when set, otherwise price.
+    // ৳0 placeholder products must not appear in price-capped deals.
+    where.AND = [
+      ...((where.AND as Prisma.ProductWhereInput[] | undefined) ?? []),
+      {
+        OR: [
+          { offerPrice: { gt: 0, lte: filters.maxPrice } },
+          { offerPrice: null, price: { gt: 0, lte: filters.maxPrice } },
+        ],
+      },
     ];
   }
 

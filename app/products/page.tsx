@@ -28,8 +28,10 @@ function str(v: string | string[] | undefined): string | undefined {
 export default async function ProductsPage({ searchParams }: PageProps) {
   const sp = await searchParams;
 
+  const maxPriceRaw = parseFloat(str(sp.maxPrice) ?? '');
   const filters: AllProductsFilters = {
-    q:        str(sp.q),
+    q:        str(sp.q) ?? str(sp.search),
+    maxPrice: Number.isFinite(maxPriceRaw) && maxPriceRaw > 0 ? maxPriceRaw : undefined,
     sort:     (str(sp.sort) as SortOption | undefined) ?? 'newest',
     category: str(sp.category),
     brand:    str(sp.brand),

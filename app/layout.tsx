@@ -20,7 +20,7 @@ export const revalidate = 600;
 
 const inter = Inter({ subsets: ['latin'] });
 
-const SITE_URL = process.env.NEXT_PUBLIC_APP_URL || 'https://techhat.shop';
+const SITE_URL = process.env.NEXT_PUBLIC_APP_URL || 'https://techhat.com.bd';
 
 /** Convert any stored image URL to a publicly accessible absolute URL */
 function publicImageUrl(url: string | undefined | null): string | null {

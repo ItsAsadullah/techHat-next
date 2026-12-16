@@ -142,7 +142,7 @@ export default function SearchBar() {
     if (query.trim()) {
       saveSearch(query.trim());
       setIsOpen(false);
-      window.location.href = `/products?search=${encodeURIComponent(query.trim())}`;
+      window.location.href = `/products?q=${encodeURIComponent(query.trim())}`;
     }
   };
 
@@ -150,7 +150,7 @@ export default function SearchBar() {
     setQuery(term);
     saveSearch(term);
     setIsOpen(false);
-    window.location.href = `/products?search=${encodeURIComponent(term)}`;
+    window.location.href = `/products?q=${encodeURIComponent(term)}`;
   };
 
   const clearRecent = () => {
@@ -370,7 +370,7 @@ export default function SearchBar() {
               </div>
               {query.trim() && (
                 <Link
-                  href={`/products?search=${encodeURIComponent(query)}`}
+                  href={`/products?q=${encodeURIComponent(query)}`}
                   onClick={() => {
                     saveSearch(query);
                     setIsOpen(false);

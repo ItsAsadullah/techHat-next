@@ -65,7 +65,7 @@ export default async function CategoryPage({ params, searchParams }: PageProps) 
     '@type': 'CollectionPage',
     name: data.category.name,
     description: data.category.description ?? `Shop ${data.category.name}`,
-    url: `${process.env.NEXT_PUBLIC_APP_URL || 'https://techhat.shop'}/category/${slug}`,
+    url: `${process.env.NEXT_PUBLIC_APP_URL || 'https://techhat.com.bd'}/category/${slug}`,
     numberOfItems: data.totalCount,
     ...(data.category.image && !isLucideIcon(data.category.image) ? { image: data.category.image } : {}),
     breadcrumb: {
@@ -74,7 +74,7 @@ export default async function CategoryPage({ params, searchParams }: PageProps) 
         '@type': 'ListItem',
         position: index + 1,
         name: crumb.name,
-        item: `${process.env.NEXT_PUBLIC_APP_URL || 'https://techhat.shop'}/category/${crumb.slug}`,
+        item: `${process.env.NEXT_PUBLIC_APP_URL || 'https://techhat.com.bd'}/category/${crumb.slug}`,
       })),
     },
   };
