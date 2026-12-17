@@ -18,40 +18,36 @@ const footerLinks = {
     title: 'About TechHat',
     links: [
       { label: 'About Us', href: '/about' },
-      { label: 'Careers', href: '/careers' },
-      { label: 'Our Blog', href: '/blog' },
-      { label: 'Press & Media', href: '/press' },
-      { label: 'Affiliate Program', href: '/affiliate' },
+      { label: 'Contact Us', href: '/contact' },
+      { label: 'FAQs', href: '/faqs' },
+      { label: 'Help Center', href: '/help' },
     ],
   },
   customerService: {
     title: 'Customer Service',
     links: [
-      { label: 'Help Center', href: '/help' },
       { label: 'Track Your Order', href: '/track-order' },
       { label: 'Shipping Info', href: '/shipping' },
       { label: 'Returns & Exchanges', href: '/returns' },
-      { label: 'Contact Us', href: '/contact' },
-      { label: 'FAQs', href: '/faqs' },
+      { label: 'Warranty Policy', href: '/warranty' },
     ],
   },
   policies: {
     title: 'Policies',
     links: [
-      { label: 'Privacy Policy', href: '/privacy' },
-      { label: 'Terms of Service', href: '/terms' },
+      { label: 'Privacy Policy', href: '/privacy-policy' },
+      { label: 'Terms of Service', href: '/terms-of-service' },
       { label: 'Refund Policy', href: '/refund-policy' },
       { label: 'Cookie Policy', href: '/cookies' },
-      { label: 'Warranty Policy', href: '/warranty' },
     ],
   },
-  vendor: {
-    title: 'Sell on TechHat',
+  shop: {
+    title: 'Shop',
     links: [
-      { label: 'Vendor Registration', href: '/vendor/register' },
-      { label: 'Vendor Dashboard', href: '/vendor/dashboard' },
-      { label: 'Seller Guidelines', href: '/vendor/guidelines' },
-      { label: 'Commission Rates', href: '/vendor/commissions' },
+      { label: 'All Products', href: '/products' },
+      { label: 'Categories', href: '/categories' },
+      { label: 'Wishlist', href: '/wishlist' },
+      { label: 'My Account', href: '/account' },
     ],
   },
 };
@@ -116,17 +112,17 @@ export default function EnterpriseFooter() {
 
             {/* Contact Info */}
             <div className="space-y-2.5">
-              <a href={`tel:${(phone || '+880 1700-000000').replace(/\D/g, '')}`} className="flex items-center gap-2.5 text-sm hover:text-white transition-colors">
+              <a href={`tel:${(phone || '01815495086').replace(/\D/g, '')}`} className="flex items-center gap-2.5 text-sm hover:text-white transition-colors">
                 <Phone className="w-4 h-4 text-blue-500" />
-                <span>{phone || '+880 1700-000000'}</span>
+                <span>{phone || '01815495086'}</span>
               </a>
-              <a href={`mailto:${email || 'support@techhat.com'}`} className="flex items-center gap-2.5 text-sm hover:text-white transition-colors">
+              <a href={`mailto:${email || 'techhat.shop@gmail.com'}`} className="flex items-center gap-2.5 text-sm hover:text-white transition-colors">
                 <Mail className="w-4 h-4 text-blue-500" />
-                <span>{email || 'support@techhat.com'}</span>
+                <span>{email || 'techhat.shop@gmail.com'}</span>
               </a>
               <div className="flex items-start gap-2.5 text-sm">
                 <MapPin className="w-4 h-4 text-blue-500 flex-shrink-0 mt-0.5" />
-                <span>{address || 'House #12, Road #5, Dhanmondi, Dhaka-1205, Bangladesh'}</span>
+                <span>{address || 'Holidhani, Jhenaidah Sadar, Bangladesh'}</span>
               </div>
             </div>
 
@@ -194,8 +190,8 @@ export default function EnterpriseFooter() {
           <div className="flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-gray-400">
             <p>© {new Date().getFullYear()} TechHat. All rights reserved.</p>
             <div className="flex items-center gap-4">
-              <Link href="/privacy" className="hover:text-gray-300 transition-colors">Privacy Policy</Link>
-              <Link href="/terms" className="hover:text-gray-300 transition-colors">Terms of Service</Link>
+              <Link href="/privacy-policy" className="hover:text-gray-300 transition-colors">Privacy Policy</Link>
+              <Link href="/terms-of-service" className="hover:text-gray-300 transition-colors">Terms of Service</Link>
               <Link href="/cookies" className="hover:text-gray-300 transition-colors">Cookie Policy</Link>
             </div>
           </div>

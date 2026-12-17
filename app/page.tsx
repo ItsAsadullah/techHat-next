@@ -1,4 +1,5 @@
 import { Suspense } from 'react';
+import { SITE_URL } from '@/lib/site-url';
 import Image from 'next/image';
 import type { Metadata } from 'next';
 import { getHomepageData } from '@/lib/actions/homepage-actions';
@@ -30,7 +31,6 @@ import {
 // ─── ISR: Revalidate every 60 seconds ──────────────────────
 export const revalidate = 60;
 
-const SITE_URL = process.env.NEXT_PUBLIC_APP_URL || 'https://techhat.com.bd';
 
 // ─── SEO Metadata ──────────────────────────────────────────
 export const metadata: Metadata = {

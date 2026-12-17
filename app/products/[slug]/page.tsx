@@ -1,5 +1,6 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
 import { prisma } from '@/lib/prisma';
+import { SITE_URL } from '@/lib/site-url';
 import { ProductLifecycleStatus } from '@prisma/client';
 import { notFound } from 'next/navigation';
 import ProductView from './product-view';
@@ -146,7 +147,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const rawThumbnail = product.productImages?.find((img: any) => img.isThumbnail)?.url || product.productImages?.[0]?.url;
 
   // Convert to absolute public URL for Facebook/social crawlers
-  const siteUrl = process.env.NEXT_PUBLIC_APP_URL || 'https://techhat.com.bd';
+  const siteUrl = SITE_URL;
   let ogImage: string | undefined;
   if (rawThumbnail) {
     if (rawThumbnail.startsWith('http') && !rawThumbnail.includes('localhost') && !rawThumbnail.includes('127.0.0.1')) {
@@ -425,7 +426,7 @@ export default async function ProductPage({ params }: Props) {
   }));
 
   // Generate JSON-LD Schema
-  const baseUrl = process.env.NEXT_PUBLIC_APP_URL || 'https://techhat.com.bd';
+  const baseUrl = SITE_URL;
   const productSchema = {
     '@context': 'https://schema.org',
     '@type': 'Product',

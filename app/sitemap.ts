@@ -1,9 +1,10 @@
 import { MetadataRoute } from 'next';
+import { SITE_URL } from '@/lib/site-url';
 import { prisma } from '@/lib/prisma';
 import { ProductLifecycleStatus } from '@prisma/client';
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const baseUrl = process.env.NEXT_PUBLIC_APP_URL || 'https://techhat.com.bd';
+  const baseUrl = SITE_URL;
 
   // Fetch active products
   const products = await prisma.product.findMany({
