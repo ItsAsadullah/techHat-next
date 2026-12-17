@@ -3,7 +3,7 @@ import Link from 'next/link';
 export default function InfoPage({ title, intro, sections }: {
   title: string;
   intro: string;
-  sections: { heading: string; body: string[] }[];
+  sections: [string, string[]][];
 }) {
   return (
     <div className="min-h-screen bg-gray-50 dark:bg-gray-950 py-12 px-4 sm:px-6 lg:px-8">
@@ -13,10 +13,10 @@ export default function InfoPage({ title, intro, sections }: {
           <p className="text-blue-100 font-medium">{intro}</p>
         </div>
         <div className="p-8 md:p-12">
-          {sections.map((s) => (
-            <section key={s.heading} className="mb-8">
-              <h2 className="text-2xl font-bold text-gray-900 dark:text-white mb-3">{s.heading}</h2>
-              {s.body.map((line, i) => (
+          {sections.map(([heading, body]) => (
+            <section key={heading} className="mb-8">
+              <h2 className="text-2xl font-bold text-gray-900 dark:text-white mb-3">{heading}</h2>
+              {body.map((line, i) => (
                 <p key={i} className="text-gray-600 dark:text-gray-300 leading-relaxed mb-2">{line}</p>
               ))}
             </section>
